@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem
+        id="menu_cash_management_root"
+        name="Cash Management"
+        sequence="95"
+        web_icon="cash_management,static/description/icon.png"
+    />
+
+    <menuitem
+        id="menu_cash_management_master"
+        name="Master Data"
+        parent="menu_cash_management_root"
+        sequence="10"
+    />
+
+    <menuitem
+        id="menu_cash_code_master"
+        name="Cash Code Master"
+        parent="menu_cash_management_master"
+        action="action_cash_code_master"
+        sequence="10"
+    />
+
+    <menuitem
+        id="menu_cash_management_transactions"
+        name="Transactions"
+        parent="menu_cash_management_root"
+        sequence="20"
+    />
+
+    <menuitem
+        id="menu_cash_transaction"
+        name="Cash Transaction"
+        parent="menu_cash_management_transactions"
+        action="action_cash_transaction"
+        sequence="10"
+    />
+
+</odoo>

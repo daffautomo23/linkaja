@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_cash_code_master_form" model="ir.ui.view">
+        <field name="name">cash.code.master.form</field>
+        <field name="model">cash.code.master</field>
+        <field name="arch" type="xml">
+            <form string="Cash Code Master">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="cash_code" class="oe_edit_only"/>
+                        <h1>
+                            <field name="cash_code" placeholder="e.g. CASH001"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="cash_code" invisible="1"/>
+                            <field name="cash_description"/>
+                            <field name="expenses_account_id"/>
+                        </group>
+                        <group>
+                            <field name="active_status" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_cash_code_master_tree" model="ir.ui.view">
+        <field name="name">cash.code.master.tree</field>
+        <field name="model">cash.code.master</field>
+        <field name="arch" type="xml">
+            <tree string="Cash Code Master" create="1" delete="0">
+                <field name="cash_code"/>
+                <field name="cash_description"/>
+                <field name="expenses_account_id"/>
+                <field name="active_status" widget="boolean_toggle"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_cash_code_master_search" model="ir.ui.view">
+        <field name="name">cash.code.master.search</field>
+        <field name="model">cash.code.master</field>
+        <field name="arch" type="xml">
+            <search string="Cari Cash Code">
+                <field name="cash_code" string="Cash Code"/>
+                <field name="cash_description" string="Cash Description"/>
+                <field name="expenses_account_id" string="Expenses Account"/>
+                <separator/>
+                <filter
+                    string="Aktif"
+                    name="filter_active"
+                    domain="[('active_status', '=', True)]"
+                />
+                <filter
+                    string="Non-Aktif"
+                    name="filter_inactive"
+                    domain="[('active_status', '=', False)]"
+                />
+                <group expand="0" string="Group By">
+                    <filter
+                        string="Expenses Account"
+                        name="group_expenses_account"
+                        context="{'group_by': 'expenses_account_id'}"
+                    />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_cash_code_master" model="ir.actions.act_window">
+        <field name="name">Cash Code Master</field>
+        <field name="res_model">cash.code.master</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_cash_code_master_search"/>
+        <field name="context">{'search_default_filter_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Belum ada Cash Code yang terdaftar.
+            </p>
+            <p>
+                Tambahkan Cash Code baru untuk digunakan pada Cash Transaction.
+            </p>
+        </field>
+    </record>
+
+</odoo>

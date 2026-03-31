@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_cash_code_master_user,cash.code.master user,model_cash_code_master,account.group_account_user,1,1,1,0
+access_cash_code_master_manager,cash.code.master manager,model_cash_code_master,account.group_account_manager,1,1,1,0
+access_cash_transaction_user,cash.transaction user,model_cash_transaction,account.group_account_user,1,1,1,0
+access_cash_transaction_manager,cash.transaction manager,model_cash_transaction,account.group_account_manager,1,1,1,1
+access_cash_transaction_line_user,cash.transaction.line user,model_cash_transaction_line,account.group_account_user,1,1,1,0
+access_cash_transaction_line_manager,cash.transaction.line manager,model_cash_transaction_line,account.group_account_manager,1,1,1,1
